@@ -1,3 +1,3 @@
 function login() {
-    alert("Login successful!");
+    alert("Login successfully!");
 }
