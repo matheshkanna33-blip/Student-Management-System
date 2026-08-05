@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Directory - Student Management System</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main StyleSheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo" style="width: 32px; height: 32px; font-size: 16px;">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="sidebar-brand">EduControl</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-category">Main Menu</li>
+                <li class="nav-item">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('students_page') }}" class="nav-link active">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span>Students</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('attendance') }}" class="nav-link">
+                        <i class="fa-solid fa-clipboard-user"></i>
+                        <span>Attendance</span>
+                    </a>
+                </li>
+                
+                <li class="menu-category">Account</li>
+                <li class="nav-item">
+                    <a href="{{ url_for('profile') }}" class="nav-link">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('index') }}" class="nav-link" style="color: #F87171;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggleBtn" aria-label="Toggle Navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="navbar-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="studentSearchInput" placeholder="Search student by name, roll no...">
+                    </div>
+                </div>
+
+                <div class="navbar-right">
+                    <button class="nav-icon-btn" title="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge-dot"></span>
+                    </button>
+
+                    <a href="{{ url_for('profile') }}" class="user-profile-menu">
+                        <div class="avatar">A</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">System Director</span>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Students Content -->
+            <main class="content-area fade-in">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Student Directory</h1>
+                        <p class="page-subtitle">Manage institutional student profiles, enrollments, and academic standings.</p>
+                    </div>
+                </div>
+
+                <!-- Add/Edit Student Form Card -->
+                <div class="card form-card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fa-solid fa-user-pen" style="color: var(--primary); margin-right: 8px;"></i>
+                            Student Information Entry
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="studentForm" novalidate>
+                            <input type="hidden" id="studentId" name="studentId">
+
+                            <div class="form-grid">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="studentName">Full Name *</label>
+                                    <input 
+                                        type="text" 
+                                        id="studentName" 
+                                        class="form-control-simple" 
+                                        placeholder="e.g. John Doe" 
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="studentRoll">Roll Number *</label>
+                                    <input 
+                                        type="text" 
+                                        id="studentRoll" 
+                                        class="form-control-simple" 
+                                        placeholder="e.g. CS2026-042" 
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="studentDepartment">Department</label>
+                                    <select id="studentDepartment" class="form-control-simple">
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Electrical Engineering">Electrical Engineering</option>
+                                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                        <option value="Civil Engineering">Civil Engineering</option>
+                                        <option value="Business Administration">Business Administration</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="studentYear">Academic Year</label>
+                                    <select id="studentYear" class="form-control-simple">
+                                        <option value="1st Year">1st Year</option>
+                                        <option value="2nd Year">2nd Year</option>
+                                        <option value="3rd Year">3rd Year</option>
+                                        <option value="4th Year">4th Year</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+                                <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display: none;" onclick="resetStudentForm()">
+                                    Cancel
+                                </button>
+                                <button type="submit" id="saveStudentBtn" class="btn btn-primary">
+                                    <i class="fa-solid fa-plus"></i> Add Student
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Student Records Data Table Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Enrolled Students List</h2>
+                        <span class="badge badge-success" id="totalStudentsBadge">0 Records</span>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Student Name</th>
+                                        <th>Roll Number</th>
+                                        <th>Department</th>
+                                        <th>Academic Year</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentsTableBody">
+                                    <!-- Table Rows Populated Dynamically via fetch() in script.js -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Empty State View -->
+                        <div id="studentsEmptyState" class="empty-state" style="display: none;">
+                            <i class="fa-solid fa-user-slash"></i>
+                            <p style="font-weight: 600; color: var(--text-main);">No student records found</p>
+                            <span style="font-size: 12px;">Add a new student using the form above or adjust your search.</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
