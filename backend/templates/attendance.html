@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Log - Student Management System</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main StyleSheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo" style="width: 32px; height: 32px; font-size: 16px;">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="sidebar-brand">EduControl</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-category">Main Menu</li>
+                <li class="nav-item">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('students_page') }}" class="nav-link">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span>Students</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('attendance') }}" class="nav-link active">
+                        <i class="fa-solid fa-clipboard-user"></i>
+                        <span>Attendance</span>
+                    </a>
+                </li>
+                
+                <li class="menu-category">Account</li>
+                <li class="nav-item">
+                    <a href="{{ url_for('profile') }}" class="nav-link">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('index') }}" class="nav-link" style="color: #F87171;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggleBtn" aria-label="Toggle Navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="navbar-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="attendanceSearchInput" placeholder="Filter attendance records...">
+                    </div>
+                </div>
+
+                <div class="navbar-right">
+                    <button class="nav-icon-btn" title="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge-dot"></span>
+                    </button>
+
+                    <a href="{{ url_for('profile') }}" class="user-profile-menu">
+                        <div class="avatar">A</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">System Director</span>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Attendance Content -->
+            <main class="content-area fade-in">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Attendance Tracking</h1>
+                        <p class="page-subtitle">Real-time attendance statistics and daily log history.</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-secondary" onclick="window.print()">
+                            <i class="fa-solid fa-print"></i> Export Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistics Summary Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon icon-green">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-label">Present Today</span>
+                            <span class="stat-value">1,180</span>
+                            <span class="stat-trend trend-up">
+                                <i class="fa-solid fa-circle-check"></i> 94.5% overall
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-amber">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-label">Late Arrivals</span>
+                            <span class="stat-value">42</span>
+                            <span class="stat-trend trend-up">
+                                <i class="fa-solid fa-circle-exclamation"></i> 3.3% overall
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-blue">
+                            <i class="fa-solid fa-user-xmark" style="color: var(--danger);"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-label">Absent Today</span>
+                            <span class="stat-value">26</span>
+                            <span class="stat-trend trend-down">
+                                <i class="fa-solid fa-triangle-exclamation"></i> 2.2% overall
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Records Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daily Attendance Records</h2>
+                        <span style="font-size: 12px; color: var(--text-muted); font-weight: 500;">
+                            Date: <strong>August 5, 2026</strong>
+                        </span>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Roll Number</th>
+                                        <th>Department</th>
+                                        <th>Status</th>
+                                        <th>Check-In Time</th>
+                                        <th>Recorded By</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTableBody">
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div class="avatar" style="width: 28px; height: 28px; font-size: 11px;">J</div>
+                                                <span style="font-weight: 500;">John Doe</span>
+                                            </div>
+                                        </td>
+                                        <td><code style="background: #F3F4F6; padding: 2px 6px; border-radius: 4px; font-size: 12px;">CS2026-001</code></td>
+                                        <td>Computer Science</td>
+                                        <td>
+                                            <span class="badge badge-success">
+                                                <span class="badge-dot-sm"></span> Present
+                                            </span>
+                                        </td>
+                                        <td>08:52 AM</td>
+                                        <td>System Automations</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div class="avatar" style="width: 28px; height: 28px; font-size: 11px; background-color: var(--info);">E</div>
+                                                <span style="font-weight: 500;">Emma Watson</span>
+                                            </div>
+                                        </td>
+                                        <td><code style="background: #F3F4F6; padding: 2px 6px; border-radius: 4px; font-size: 12px;">EE2026-014</code></td>
+                                        <td>Electrical Engineering</td>
+                                        <td>
+                                            <span class="badge badge-success">
+                                                <span class="badge-dot-sm"></span> Present
+                                            </span>
+                                        </td>
+                                        <td>08:58 AM</td>
+                                        <td>System Automations</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div class="avatar" style="width: 28px; height: 28px; font-size: 11px; background-color: var(--warning);">M</div>
+                                                <span style="font-weight: 500;">Michael Brown</span>
+                                            </div>
+                                        </td>
+                                        <td><code style="background: #F3F4F6; padding: 2px 6px; border-radius: 4px; font-size: 12px;">ME2026-033</code></td>
+                                        <td>Mechanical Engineering</td>
+                                        <td>
+                                            <span class="badge badge-warning">
+                                                <span class="badge-dot-sm"></span> Late
+                                            </span>
+                                        </td>
+                                        <td>09:18 AM</td>
+                                        <td>Faculty Terminal</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div class="avatar" style="width: 28px; height: 28px; font-size: 11px; background-color: var(--danger);">S</div>
+                                                <span style="font-weight: 500;">Sophia Martinez</span>
+                                            </div>
+                                        </td>
+                                        <td><code style="background: #F3F4F6; padding: 2px 6px; border-radius: 4px; font-size: 12px;">CE2026-008</code></td>
+                                        <td>Civil Engineering</td>
+                                        <td>
+                                            <span class="badge badge-danger">
+                                                <span class="badge-dot-sm"></span> Absent
+                                            </span>
+                                        </td>
+                                        <td>-- : --</td>
+                                        <td>System Automations</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div class="avatar" style="width: 28px; height: 28px; font-size: 11px;">D</div>
+                                                <span style="font-weight: 500;">David Miller</span>
+                                            </div>
+                                        </td>
+                                        <td><code style="background: #F3F4F6; padding: 2px 6px; border-radius: 4px; font-size: 12px;">BA2026-021</code></td>
+                                        <td>Business Administration</td>
+                                        <td>
+                                            <span class="badge badge-success">
+                                                <span class="badge-dot-sm"></span> Present
+                                            </span>
+                                        </td>
+                                        <td>08:45 AM</td>
+                                        <td>System Automations</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

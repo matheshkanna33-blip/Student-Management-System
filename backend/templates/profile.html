@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile - Student Management System</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main StyleSheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo" style="width: 32px; height: 32px; font-size: 16px;">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="sidebar-brand">EduControl</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-category">Main Menu</li>
+                <li class="nav-item">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('students_page') }}" class="nav-link">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span>Students</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('attendance') }}" class="nav-link">
+                        <i class="fa-solid fa-clipboard-user"></i>
+                        <span>Attendance</span>
+                    </a>
+                </li>
+                
+                <li class="menu-category">Account</li>
+                <li class="nav-item">
+                    <a href="{{ url_for('profile') }}" class="nav-link active">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('index') }}" class="nav-link" style="color: #F87171;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggleBtn" aria-label="Toggle Navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="navbar-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search system...">
+                    </div>
+                </div>
+
+                <div class="navbar-right">
+                    <button class="nav-icon-btn" title="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge-dot"></span>
+                    </button>
+
+                    <a href="{{ url_for('profile') }}" class="user-profile-menu">
+                        <div class="avatar">A</div>
+                        <div class="user-info">
+                            <span class="user-name">Administrator</span>
+                            <span class="user-role">System Director</span>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Profile Content -->
+            <main class="content-area fade-in">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Admin Profile</h1>
+                        <p class="page-subtitle">Manage system administrator credentials and institutional settings.</p>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+                    <!-- Left Column: Primary Avatar Card -->
+                    <div class="card profile-card-main">
+                        <div class="profile-avatar-lg">A</div>
+                        <h2 class="profile-name">System Administrator</h2>
+                        <span class="profile-role-badge">Super Director</span>
+
+                        <ul class="info-list">
+                            <li class="info-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>admin@educontrol.com</span>
+                            </li>
+                            <li class="info-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>+1 (555) 019-2834</span>
+                            </li>
+                            <li class="info-item">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <span>Academic Operations</span>
+                            </li>
+                            <li class="info-item">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>Full Administrative Privileges</span>
+                            </li>
+                        </ul>
+
+                        <button type="button" class="btn btn-secondary btn-block" style="margin-top: 24px;" onclick="alert('Profile updates are locked by system security policy.');">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+                        </button>
+                    </div>
+
+                    <!-- Right Column: System & Security Configuration -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Institutional Account Details</h2>
+                            </div>
+                            <div class="card-body">
+                                <form id="profileForm" onsubmit="event.preventDefault(); showNotification('Profile settings saved successfully.', 'success');">
+                                    <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                                        <div class="form-group">
+                                            <label for="adminName">Display Name</label>
+                                            <input type="text" id="adminName" class="form-control-simple" value="System Administrator" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="adminEmail">Institutional Email</label>
+                                            <input type="email" id="adminEmail" class="form-control-simple" value="admin@educontrol.com" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="adminPhone">Phone Number</label>
+                                            <input type="text" id="adminPhone" class="form-control-simple" value="+1 (555) 019-2834">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="adminDept">Department Office</label>
+                                            <input type="text" id="adminDept" class="form-control-simple" value="Academic Operations" readonly style="background-color: var(--bg-main);">
+                                        </div>
+                                    </div>
+
+                                    <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fa-solid fa-check"></i> Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Security & Session Preferences</h2>
+                            </div>
+                            <div class="card-body">
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--border-color);">
+                                    <div>
+                                        <strong style="font-size: 13px; display: block;">Two-Factor Authentication (2FA)</strong>
+                                        <span style="font-size: 12px; color: var(--text-muted);">Require secondary verification code on new logins</span>
+                                    </div>
+                                    <span class="badge badge-success">Enabled</span>
+                                </div>
+
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 16px;">
+                                    <div>
+                                        <strong style="font-size: 13px; display: block;">Active Session Timeout</strong>
+                                        <span style="font-size: 12px; color: var(--text-muted);">Automatically end idle sessions after 30 minutes</span>
+                                    </div>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">Configure</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
